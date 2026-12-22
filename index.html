@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Life Architecture System</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="app-header">
+<div class="header-top">
+  <span class="badge">VER 1.0 / SYSTEM</span>
+  <button id="exportBtn" class="btn-outline" title="JSON書き出し">Export JSON</button>
+</div>
+<h1>Life Architecture</h1>
+<div class="vision-banner">
+  <div class="vision-label">ULTIMATE GOAL (AGE ~70)</div>
+  <div class="vision-text">金銭・時間・仕事・死の不安に縛られず、ゆっくりと生きる</div>
+</div>
+</header>
+
+<nav class="tab-nav">
+<button class="tab-btn active" data-tab="tree">因果構造</button>
+<button class="tab-btn" data-tab="roadmap">ロードマップ</button>
+<button class="tab-btn" data-tab="systems">生活システム</button>
+<button class="tab-btn" data-tab="status">現状・課題</button>
+</nav>
+
+<main id="app-content" class="content-area"></main>
+
+<div class="fab-container">
+<button id="addModalBtn" class="fab-btn">＋ 要素を追加</button>
+</div>
+
+<div id="modal" class="modal hidden">
+<div class="modal-content">
+  <h2>新規ノード・行動の追加</h2>
+  <label>カテゴリ</label>
+  <select id="inputCategory">
+    <option value="roadmap">ロードマップ（時期別行動）</option>
+    <option value="systems">生活効率化システム</option>
+    <option value="status">現状の強み・課題</option>
+  </select>
+
+  <label>フェーズ / 分類</label>
+  <input type="text" id="inputPhase" placeholder="例: 2年後期 / 生活家電 / 課題">
+
+  <label>タイトル（行動・要素）</label>
+  <input type="text" id="inputTitle" placeholder="例: ドラム式洗濯機の導入">
+
+  <label>詳細・目的・前提条件</label>
+  <textarea id="inputDetail" rows="3" placeholder="なぜ必要か、必要な資金、具体的なアクションなど"></textarea>
+
+  <label>ステータス</label>
+  <select id="inputStatus">
+    <option value="active">稼働中 / 進行中</option>
+    <option value="pending">未着手 / 計画中</option>
+    <option value="issue">課題 / ボトルネック</option>
+    <option value="done">完了</option>
+  </select>
+
+  <div class="modal-actions">
+    <button id="cancelModalBtn" class="btn-secondary">キャンセル</button>
+    <button id="saveItemBtn" class="btn-primary">保存</button>
+  </div>
+</div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
